@@ -44,7 +44,7 @@ export default class ToyCarLoader {
                 if (cube) {
                     const textureLoader = new THREE.TextureLoader()
                     const texture = textureLoader.load('/textures/ima1.jpg', () => {
-                        texture.encoding = THREE.sRGBEncoding
+                        texture.colorSpace = THREE.SRGBColorSpace
                         texture.wrapS = THREE.ClampToEdgeWrapping
                         texture.wrapT = THREE.ClampToEdgeWrapping
                         texture.anisotropy = this.experience.renderer.instance.capabilities.getMaxAnisotropy()

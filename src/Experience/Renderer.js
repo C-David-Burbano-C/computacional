@@ -24,7 +24,7 @@ export default class Renderer {
         this.instance.setSize(this.sizes.width, this.sizes.height)
         this.instance.setPixelRatio(this.sizes.pixelRatio)
 
-        this.instance.outputEncoding = THREE.sRGBEncoding;
+        this.instance.outputColorSpace = THREE.SRGBColorSpace;
         this.instance.toneMapping = THREE.ACESFilmicToneMapping;
         this.instance.toneMappingExposure = 1.3;
         this.instance.setClearColor('#fdeac7');

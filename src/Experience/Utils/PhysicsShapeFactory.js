@@ -1,15 +1,15 @@
 import * as CANNON from 'cannon-es'
 import * as THREE from 'three'
 
-export function createBoxShapeFromModel(model, scaleFactor = 0.6) { //reducir un poco el tamaño de la caja helps debug
+export function createBoxShapeFromModel(model) {
     const bbox = new THREE.Box3().setFromObject(model)
     const size = new THREE.Vector3()
     bbox.getSize(size)
 
     return new CANNON.Box(new CANNON.Vec3(
-        (size.x / 2), //* scaleFactor,
-        (size.y / 2), // * scaleFactor,
-        (size.z / 2), // * scaleFactor
+        size.x / 2,
+        size.y / 2,
+        size.z / 2
     ))
 }
 
@@ -18,7 +18,7 @@ export function createTrimeshShapeFromModel(model) {
     const mergedIndices = []
     let vertexOffset = 0
 
-    model.updateMatrixWorld(true) // ✅ Asegura matrices actualizadas
+    model.updateMatrixWorld(true)
 
     model.traverse((child) => {
         if (child.isMesh && child.geometry) {
@@ -31,7 +31,7 @@ export function createTrimeshShapeFromModel(model) {
 
             for (let i = 0; i < vertexCount; i++) {
                 const vertex = new THREE.Vector3().fromBufferAttribute(position, i)
-                vertex.applyMatrix4(child.matrixWorld) // ✅ Aplica transformación del mesh
+                vertex.applyMatrix4(child.matrixWorld)
                 mergedPositions.push(vertex.x, vertex.y, vertex.z)
             }
 
@@ -48,17 +48,12 @@ export function createTrimeshShapeFromModel(model) {
     })
 
     if (mergedPositions.length === 0) {
-        console.warn('❌ No se pudo construir un Trimesh: modelo sin vértices')
+        console.warn('No se pudo construir un Trimesh: modelo sin vertices')
         return null
     }
 
     const vertices = new Float32Array(mergedPositions)
     const indices = new Uint16Array(mergedIndices)
 
-    //console.log(`✅ Trimesh generado: ${vertices.length / 3} vértices`)
-
     return new CANNON.Trimesh(vertices, indices)
 }
-
-
-

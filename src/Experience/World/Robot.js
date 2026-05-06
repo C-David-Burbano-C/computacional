@@ -196,7 +196,7 @@ export default class Robot {
     }
 
     // Método para mover el robot desde el exterior VR
-    moveInDirection(dir, speed) {
+    moveInDirection(_dir, _speed) {
         if (!window.userInteracted || !this.experience.renderer.instance.xr.isPresenting) {
             return
         }

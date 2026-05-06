@@ -2,6 +2,7 @@
 
 import * as THREE from 'three'
 import { VRButton } from 'three/examples/jsm/webxr/VRButton.js'
+import { Howler } from 'howler'
 
 export default class VRIntegration {
   constructor({ renderer, scene, camera, modalManager, experience }) {
